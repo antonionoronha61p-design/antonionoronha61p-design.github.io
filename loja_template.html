@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha Loja — Modelo editável</title>
+  <meta name="description" content="Loja simples — template editável para adicionar produtos e links de afiliado Amazon" />
+  <style>
+    /* Reset simples */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,Arial,sans-serif;line-height:1.4;color:#222;background:#f7f7fb}
+    header{background:#fff;padding:18px 20px;box-shadow:0 1px 6px rgba(20,20,40,.06);position:sticky;top:0;z-index:50}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    .brand{font-weight:700;font-size:20px;color:#111}
+    .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .search{flex:1;margin-left:18px}
+    .search input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #e4e4f0}
+
+    .hero{background:linear-gradient(180deg,#fff 0%, #fbfdff 100%);padding:28px 0;margin-bottom:18px}
+    .hero h1{font-size:22px;margin-bottom:6px}
+    .hero p{color:#444}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+    .card{background:#fff;padding:12px;border-radius:12px;box-shadow:0 4px 16px rgba(12,12,24,.04);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+    .card h3{font-size:15px;margin-bottom:6px}
+    .price{font-weight:700;margin-bottom:8px}
+    .actions{margin-top:auto;display:flex;gap:8px}
+    .btn{flex:1;padding:10px;border-radius:10px;text-decoration:none;text-align:center;font-weight:600}
+    .btn-primary{background:#1a73e8;color:#fff}
+    .btn-secondary{background:#f1f3f6;color:#222;border:1px solid #e6e9ef}
+
+    footer{margin-top:28px;padding:18px 0;color:#444}
+    .disclosure{background:#fff;padding:14px;border-radius:10px;box-shadow:0 2px 8px rgba(12,12,24,.03)}
+
+    /* Floating WhatsApp */
+    .whatsapp{position:fixed;right:18px;bottom:18px;background:#25d366;width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(37,211,102,.18);z-index:60;text-decoration:none}
+    .whatsapp svg{width:26px;height:26px;color:#fff}
+
+    /* Responsive tweaks */
+    @media (max-width:600px){.hero h1{font-size:18px}.card img{height:150px}}
+
+    /* Small helper */
+    .muted{color:#6b7280;font-size:13px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;display:inline-block}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container top-row">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="brand">Minha Loja</div>
+        <div class="search" style="max-width:520px">
+          <input id="q" placeholder="Pesquisar produtos..." />
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="#" class="tag">Categoria</a>
+        <a href="#contato" class="muted">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Bem-vindo(a) — aqui você encontra ofertas selecionadas</h1>
+      <p class="muted">Estou adicionando produtos e links especiais Amazon. Em breve todos os links estarão ativos com meu ID de associado.</p>
+    </section>
+
+    <!-- Área de produtos: copie e cole .card para cada produto. Substitua os atributos data-* e o href do botão -->
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="font-size:18px">Produtos</h2>
+        <div class="muted">Mais de R$ 4.000 em vendas na primeira semana</div>
+      </div>
+
+      <div id="grid" class="grid">
+
+        <!-- EXEMPLO de produto -->
+        <article class="card" data-asin="B00EXEMPLO" data-price="R$ 199,90">
+          <img src="https://via.placeholder.com/600x400?text=Imagem+do+Produto" alt="Nome do Produto" />
+          <h3>Nome do Produto — Modelo Exemplo</h3>
+          <div class="price">R$ 199,90</div>
+          <div class="muted" style="margin-bottom:10px;font-size:13px">Descrição curta do produto — tendência, uso rápido e benefício.</div>
+          <div class="actions">
+            <!-- Substitua o href abaixo pelo link da Amazon que contenha sua tag (affiliate tracking id). Exemplo: https://www.amazon.com.br/dp/ASIN/?tag=SEUTAG-20 -->
+            <a id="offer-1" class="btn btn-primary" href="https://www.amazon.com.br/dp/B00EXEMPLO/?tag=SEUTAG-20" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+            <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=55SEUNUMERO&text=Ol%C3%A1%2C%20tenho%20interesse%20neste%20produto" target="_blank">Comprar via WhatsApp</a>
+          </div>
+        </article>
+
+        <!-- DUPLIQUE O BLOCO ACIMA para adicionar mais produtos -->
+
+      </div>
+
+    </section>
+
+    <footer>
+      <div class="disclosure">
+        <strong>Aviso de divulgação (obrigatório):</strong>
+        <p class="muted" style="margin-top:8px">Como associado da Amazon, eu posso receber comissões por compras qualificadas realizadas através dos links neste site. Todos os preços e a disponibilidade dos produtos são responsabilidade da Amazon.</p>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <small class="muted">© <span id="year"></span> Minha Loja — Todos os direitos reservados</small>
+        <small class="muted">Contato: <a id="email" href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a></small>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a class="whatsapp" href="https://api.whatsapp.com/send?phone=55SEUNUMERO&text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais" target="_blank" aria-label="Chat WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M20.52 3.48A11.88 11.88 0 0 0 12 .5 11.9 11.9 0 0 0 .5 12c0 2.1.55 4.2 1.6 6.02L.5 23.5l5.6-1.47A11.86 11.86 0 0 0 12 23.5c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.16-3.4-8.1z" fill="#fff" opacity=".06"/>
+      <path d="M17.472 14.382c-.297-.15-1.758-.867-2.03-.967-.273-.1-.472-.149-.672.15-.198.297-.768.967-.942 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.652-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.15-.173.2-.297.3-.497.1-.198.05-.372-.025-.52-.075-.148-.672-1.62-.92-2.22-.242-.583-.487-.505-.672-.515l-.572-.01c-.198 0-.52.074-.793.372-.273.297-1.04 1.016-1.04 2.48 0 1.462 1.064 2.875 1.212 3.074.148.198 2.095 3.2 5.076 4.487 2.981 1.29 2.981.861 3.516.808.536-.053 1.758-.718 2.006-1.41.248-.692.248-1.285.173-1.41-.074-.123-.272-.198-.57-.347z" fill="#fff"/>
+    </svg>
+  </a>
+
+  <script>
+    // Atualiza o ano automaticamente
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Busca local: exemplo simples de filtro por texto
+    document.getElementById('q').addEventListener('input', function(e){
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('#grid .card').forEach(card=>{
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.indexOf(q) === -1 ? 'none' : 'flex';
+      })
+    });
+
+    // Dicas de edição (mostradas no console):
+    console.log('--- DICAS RÁPIDAS ---');
+    console.log('1) Substitua as imagens pelas reais e edite o texto do produto.');
+    console.log('2) Troque o href do botão "Ver oferta" pelo link da Amazon contendo sua tag: https://www.amazon.com.br/dp/ASIN/?tag=SEUTAG-20');
+    console.log('3) Atualize o número do WhatsApp no botão fixo (substitua SEUNUMERO com o DDI+D DDD+numero, ex: 5511999998888).');
+    console.log('4) Mantenha a divulgação visível (texto dentro de .disclosure).');
+  </script>
+
+</body>
+</html>
